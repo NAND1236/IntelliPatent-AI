@@ -1,0 +1,265 @@
+/* Additional global styles for patent analysis UI */
+
+/* Custom scrollbar styles */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent-foreground));
+}
+
+/* Patent document viewer styles */
+.patent-document {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+.patent-claim {
+  position: relative;
+  padding: 1rem;
+  margin: 0.5rem 0;
+  border-left: 3px solid hsl(var(--border));
+  background: hsl(var(--card));
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.patent-claim:hover {
+  border-left-color: hsl(var(--primary));
+  box-shadow: 0 2px 8px hsl(var(--shadow) / 0.1);
+}
+
+.patent-claim.highlighted {
+  border-left-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.05);
+}
+
+/* Novelty score indicators */
+.novelty-high {
+  @apply text-emerald-600 bg-emerald-50 border-emerald-200;
+}
+
+.novelty-medium {
+  @apply text-yellow-600 bg-yellow-50 border-yellow-200;
+}
+
+.novelty-low {
+  @apply text-orange-600 bg-orange-50 border-orange-200;
+}
+
+.novelty-very-low {
+  @apply text-red-600 bg-red-50 border-red-200;
+}
+
+/* Risk level indicators */
+.risk-low {
+  @apply text-emerald-700 bg-emerald-100 border-emerald-300;
+}
+
+.risk-medium {
+  @apply text-yellow-700 bg-yellow-100 border-yellow-300;
+}
+
+.risk-high {
+  @apply text-red-700 bg-red-100 border-red-300;
+}
+
+/* Patent comparison table styles */
+.comparison-table-row {
+  transition: background-color 0.2s ease;
+}
+
+.comparison-table-row:hover {
+  background: hsl(var(--muted) / 0.5);
+}
+
+/* File upload drop zone */
+.upload-dropzone {
+  transition: all 0.3s ease;
+  border: 2px dashed hsl(var(--border));
+}
+
+.upload-dropzone.drag-active {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.05);
+  transform: scale(1.02);
+}
+
+.upload-dropzone:hover {
+  border-color: hsl(var(--primary) / 0.5);
+  background: hsl(var(--muted) / 0.3);
+}
+
+/* Loading animations */
+.pulse-animation {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in-right {
+  animation: slideInRight 0.3s ease-out forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Chart and visualization styles */
+.chart-tooltip {
+  background: hsl(var(--popover));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  box-shadow: 0 4px 12px hsl(var(--shadow) / 0.15);
+}
+
+.scatter-point {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.scatter-point:hover {
+  stroke-width: 3;
+  filter: brightness(1.1);
+}
+
+/* Progress indicators */
+.progress-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.progress-step.active {
+  background: hsl(var(--primary) / 0.1);
+  border-left: 3px solid hsl(var(--primary));
+}
+
+.progress-step.completed {
+  background: hsl(var(--success) / 0.1);
+  border-left: 3px solid hsl(var(--success));
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Patent metadata form */
+.form-section {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.form-section:last-child {
+  border-bottom: none;
+}
+
+.keyword-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.keyword-tag button {
+  color: hsl(var(--secondary-foreground) / 0.7);
+  hover: hsl(var(--destructive));
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .mobile-stack {
+    flex-direction: column;
+  }
+  
+  .mobile-full-width {
+    width: 100%;
+  }
+  
+  .mobile-hide {
+    display: none;
+  }
+}
+
+/* Print styles for reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-break-before {
+    page-break-before: always;
+  }
+  
+  .print-break-after {
+    page-break-after: always;
+  }
+}
+
+/* Focus styles for accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .patent-claim {
+    border-left-color: hsl(var(--border));
+  }
+  
+  .patent-claim:hover {
+    border-left-color: hsl(var(--primary));
+  }
+  
+  .upload-dropzone.drag-active {
+    background: hsl(var(--primary) / 0.1);
+  }
+}
